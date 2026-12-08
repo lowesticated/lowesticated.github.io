@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #F3F5FF;
+  --color-canvas-elevated: #FFFFFF;
+  --color-canvas-muted: #E9ECFC;
+  --color-ink: #141232;
+  --color-ink-muted: #4D4F75;
+  --color-cobalt: #220DA2;
+  --color-cobalt-hover: #1A0980;
+  --color-hairline: #D5DAF4;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F3F5FF;
+    color: #141232;
+    scroll-behavior: smooth;
+  }
+
+  html.dark {
+    background-color: #0D0E1D;
+    color: #F3F5FF;
+  }
+
+  h1, h2 {
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 60, "WONK" 1;
+  }
+
+  h3, h4 {
+    font-family: var(--font-sans);
+  }
+}
+
+.font-display-playful {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 80, "WONK" 1;
+}
+
+/* Subtle architectural dot grid for clean preview placeholders */
+.placeholder-grid {
+  background-image: radial-gradient(rgba(34, 13, 162, 0.12) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.dark .placeholder-grid {
+  background-image: radial-gradient(rgba(143, 156, 255, 0.14) 1px, transparent 1px);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
